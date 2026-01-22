@@ -1,15 +1,19 @@
 package com.example.magic_kat.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.magic_kat.logic.domain.Player
+import com.example.magic_kat.logic.domain.PlayerType
 import com.example.magic_kat.ui.account.AccountScreen
 import com.example.magic_kat.ui.auth.AuthorizationScreen
 import com.example.magic_kat.ui.cashier.CashierScreen
 import com.example.magic_kat.ui.games.blackjack.BlackjackScreen
 import com.example.magic_kat.ui.games.roulette.RouletteScreen
+import com.example.magic_kat.ui.games.roulette.RouletteViewModel
 import com.example.magic_kat.ui.games.scratch.ScratchScreen
 import com.example.magic_kat.ui.games.slots.SlotsScreen
 import com.example.magic_kat.ui.home.HomeScreen
@@ -73,6 +77,10 @@ fun NavGraph (
         }
         composable(Routes.Roulette.name){
             RouletteScreen(
+                viewModel = remember { RouletteViewModel(Player(
+                    id = 1, name = "Player", balance = 1000f,
+                    playerType = PlayerType.HUMAN
+                )) },
                 onCashierClick = { navController.navigate(Routes.Cashier.name) },
                 onReturnClick = { navController.navigate(Routes.Menu.name) }
             )
