@@ -50,6 +50,7 @@ fun NavGraph (
                 onRouletteClick = { navController.navigate(Routes.Roulette.name) },
                 onScratchClick = { navController.navigate(Routes.Scratch.name) },
                 onSlotsClick = { navController.navigate(Routes.Slots.name) },
+                onRoomsClicked = { navController.navigate(Routes.Rooms.name) },
                 onAccountClick = { navController.navigate(Routes.Account.name)},
                 onLogoutClick = { navController.navigate(Routes.Authorization.name) }
             )
@@ -96,6 +97,9 @@ fun NavGraph (
                 onCashierClick = { navController.navigate(Routes.Cashier.name) },
                 onReturnClick = { navController.navigate(Routes.Menu.name) }
             )
+        }
+        composable(Routes.Rooms.name){
+
         }
         composable(Routes.Account.name){
             AccountScreen (

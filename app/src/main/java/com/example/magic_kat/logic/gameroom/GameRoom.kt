@@ -16,32 +16,25 @@ class GameRoom(val game: IGame,maxPlayers: Int) {
 
     fun placeBet(player: Player, bet: Bet) {
         require(!isActive) { "Game is currently active" }
-        require(players.contains(player)) { "Player $player has already been placed" }
+        require(players.contains(player)) { "Player $player is not in this room" }
         require(game.supportedBets.contains(bet.amount)) { "Bet ${bet.amount} is not supported: ${game.supportedBets}" }
         player.subtractBalance(bet.amount)
         game.placeBet(player, bet)
     }
     fun startGame() {
         require(players.size <= maxPlayers) { "Number of players must be at most $maxPlayers" }
-        require(players.size >= game.minPlayers) { "Number of players must be at least $maxPlayers" }
+        require(players.size >= game.minPlayers) {
+            "Number of players must be at least ${game.minPlayers}"
+        }
         isActive = true
         game.startGame()
     }
-    fun startRound(){
-        if (game !is IRoundBasedGame)
-            return
-        else{
-            val roundGame = game as? IRoundBasedGame
-            roundGame?.startRound()
-        }
+    fun startRound() {
+        (game as? IRoundBasedGame)?.startRound()
     }
-    fun endRound(){
-        if (game !is IRoundBasedGame)
-            return
-        else{
-            val roundGame = game as? IRoundBasedGame
-            roundGame?.endRound()
-        }
+
+    fun endRound() {
+        (game as? IRoundBasedGame)?.endRound()
     }
 
     fun endGame(){
@@ -50,6 +43,7 @@ class GameRoom(val game: IGame,maxPlayers: Int) {
         payouts.forEach { (player, amount) ->
             player.addBalance(amount)
         }
+        game.bets.clear()
 
         isActive = false
     }

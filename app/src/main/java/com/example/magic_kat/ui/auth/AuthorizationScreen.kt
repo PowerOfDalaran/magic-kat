@@ -21,10 +21,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AuthorizationScreen(
+    viewModel: AuthorizationViewModel = viewModel(),
     onLoggedIn: () -> Unit
 ) {
     var selectedSection by rememberSaveable {
@@ -38,6 +41,7 @@ fun AuthorizationScreen(
                     when(selectedSection){
                         AuthorizationSelection.LogIn -> { Text("Log into your account"); }
                         AuthorizationSelection.Register -> { Text("Register new account"); }
+                        AuthorizationSelection.GuestLogIn -> { Text("Log in as guest"); }
                     }
                 }
             )
@@ -51,12 +55,40 @@ fun AuthorizationScreen(
                         selectedSection = when(selectedSection){
                             AuthorizationSelection.LogIn -> AuthorizationSelection.Register
                             AuthorizationSelection.Register -> AuthorizationSelection.LogIn
+                            AuthorizationSelection.GuestLogIn -> AuthorizationSelection.GuestLogIn
                         }
                     }
                 ){
-                    when(selectedSection){
-                        AuthorizationSelection.LogIn -> { Text("I don't have an account yet"); }
-                        AuthorizationSelection.Register -> { Text("I already have an account"); }
+                    when (selectedSection) {
+                        AuthorizationSelection.LogIn -> {
+                            Button(onClick = {
+                                selectedSection = AuthorizationSelection.Register
+                            }) {
+                                Text("Create account")
+                            }
+                            Spacer(Modifier.weight(1f))
+                            Button(onClick = {
+                                selectedSection = AuthorizationSelection.GuestLogIn
+                            }) {
+                                Text("Play as Guest")
+                            }
+                        }
+
+                        AuthorizationSelection.Register -> {
+                            Button(onClick = {
+                                selectedSection = AuthorizationSelection.LogIn
+                            }) {
+                                Text("Back to login")
+                            }
+                        }
+
+                        AuthorizationSelection.GuestLogIn -> {
+                            Button(onClick = {
+                                selectedSection = AuthorizationSelection.LogIn
+                            }) {
+                                Text("Back to login")
+                            }
+                        }
                     }
                 }
             }
@@ -100,6 +132,20 @@ fun AuthorizationScreen(
                                 .weight(1f)
                         ){
                             Text("Log in")
+                        }
+                    }
+                }
+                AuthorizationSelection.GuestLogIn -> {
+                    Column(
+                        modifier = Modifier.padding(16.dp).fillMaxSize()
+                    ){
+                        Button(
+                            onClick = {
+                                viewModel.loginAsGuest()
+                                onLoggedIn()
+                            }
+                        ) {
+                            Text("Play as Guest")
                         }
                     }
                 }
