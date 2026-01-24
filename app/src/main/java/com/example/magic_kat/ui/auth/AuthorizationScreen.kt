@@ -305,7 +305,7 @@ fun AuthorizationScreen(
                         )
 
                         Spacer(Modifier.height(16.dp))
-                        
+
                         OutlinedTextField(
                             value = confirmPassword,
                             onValueChange = { confirmPassword = it },
