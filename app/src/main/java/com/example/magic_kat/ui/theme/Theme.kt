@@ -9,7 +9,12 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+
+val Gold = Color(0xFFD4AF37)
+val LightGold = Color(0xFFFFD700)
+val DarkGold = Color(0xFFB8860B)
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
@@ -52,7 +57,7 @@ fun Magic_KatTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = CustomTypography,
         content = content
     )
 }

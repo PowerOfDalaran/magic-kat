@@ -2,18 +2,31 @@ package com.example.magic_kat.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.R
+
+// Custom FontFamily
+val CustomFontFamily = FontFamily(
+    Font(R.font.dyer, FontWeight.Bold),
+    Font(R.font.lonely_study, weight = FontWeight.Normal)
+)
 
 // Set of Material typography styles to start with
-val Typography = Typography(
+val CustomTypography = Typography(
     bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = CustomFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = CustomFontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 22.sp
     )
     /* Other default text styles to override
     titleLarge = TextStyle(
