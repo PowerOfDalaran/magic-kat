@@ -127,10 +127,13 @@ fun AuthorizationScreen(
                         Spacer(modifier = Modifier.fillMaxWidth()
                                                   .weight(1f))
                         Button(
-                            onClick = onLoggedIn,
-                            modifier = Modifier.fillMaxWidth()
-                                .weight(1f)
-                        ){
+                            onClick = {
+                                viewModel.login(username, password) {
+                                    onLoggedIn()
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().weight(1f)
+                        ) {
                             Text("Log in")
                         }
                     }
@@ -141,8 +144,9 @@ fun AuthorizationScreen(
                     ){
                         Button(
                             onClick = {
-                                viewModel.loginAsGuest()
-                                onLoggedIn()
+                                viewModel.loginAsGuest {
+                                    onLoggedIn()
+                                }
                             }
                         ) {
                             Text("Play as Guest")

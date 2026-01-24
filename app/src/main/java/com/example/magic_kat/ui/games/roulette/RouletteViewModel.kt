@@ -3,30 +3,34 @@ package com.example.magic_kat.ui.games.roulette
 import androidx.lifecycle.ViewModel
 import com.example.magic_kat.logic.domain.Player
 import com.example.magic_kat.logic.gameroom.GameManager
+import com.example.magic_kat.logic.gameroom.GameRoom
 import com.example.magic_kat.logic.gametypes.roulette.RouletteBet
 import com.example.magic_kat.logic.gametypes.roulette.RouletteGame
+import com.example.magic_kat.logic.session.PlayerSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 class RouletteViewModel(
-    private val player: Player
 ) : ViewModel() {
-
+    private val player: Player =
+        requireNotNull(PlayerSession.currentPlayer.value) {
+            "Player must be logged in before entering Roulette"
+        }
     private val _state = MutableStateFlow(RouletteState())
     val state: StateFlow<RouletteState> = _state
 
     private val roomId: Int
-    private val room get() = GameManager.getRoom(roomId)!!
+    private val room: GameRoom
 
     init {
         val game = RouletteGame()
         GameManager.createRoom(game, playerLimit = 1)
         roomId = GameManager.id - 1
+        room = GameManager.getRoom(roomId)!!
 
         room.addPlayer(player)
 
         _state.value = RouletteState(
-            roomId = roomId,
             canBet = true,
             canSpin = false
         )
@@ -34,6 +38,7 @@ class RouletteViewModel(
 
     fun placeBet(bet: RouletteBet) {
         room.placeBet(player, bet)
+
         _state.value = _state.value.copy(
             canBet = false,
             canSpin = true,
@@ -44,21 +49,16 @@ class RouletteViewModel(
     fun spin() {
         room.startGame()
         room.startRound()
-
-        val game = room.game as RouletteGame
-        val result = game.run {
-            startRound()
-            val tile = this@run.endGame()
-            game
-        }
-
-        _state.value = _state.value.copy(
-            canSpin = false,
-            canBet = true,
-            lastResult = game.lastResult
-        )
         room.endRound()
         room.endGame()
+
+        val game = room.game as RouletteGame
+
+        _state.value = _state.value.copy(
+            lastResult = game.getLastResult(),
+            canBet = true,
+            canSpin = false
+        )
     }
 
     override fun onCleared() {
