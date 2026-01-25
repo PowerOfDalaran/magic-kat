@@ -2,6 +2,7 @@ import com.example.magic_kat.logic.domain.Player
 import com.example.magic_kat.logic.game.Bet
 import com.example.magic_kat.logic.game.GameType
 import com.example.magic_kat.logic.game.IGame
+import com.example.magic_kat.logic.gametypes.scratchcard.Field
 import com.example.magic_kat.logic.gametypes.scratchcard.ScratchCard
 
 class ScratchCardGame : IGame {
@@ -34,4 +35,6 @@ class ScratchCardGame : IGame {
     fun scratchField(index: Int) {
         scratchCard.scratchField(index)
     }
+    fun getFields(): List<Field> = scratchCard.getFields()
+
 }

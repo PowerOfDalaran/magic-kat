@@ -15,6 +15,7 @@ import com.example.magic_kat.ui.games.blackjack.BlackjackScreen
 import com.example.magic_kat.ui.games.roulette.RouletteScreen
 import com.example.magic_kat.ui.games.roulette.RouletteViewModel
 import com.example.magic_kat.ui.games.scratch.ScratchScreen
+import com.example.magic_kat.ui.games.scratch.ScratchViewModel
 import com.example.magic_kat.ui.games.slots.SlotsScreen
 import com.example.magic_kat.ui.home.HomeScreen
 import com.example.magic_kat.ui.menu.MenuScreen
@@ -85,6 +86,7 @@ fun NavGraph (
         }
         composable(Routes.Scratch.name){
             ScratchScreen(
+                viewModel = remember { ScratchViewModel() },
                 onCashierClick = { navController.navigate(Routes.Cashier.name) },
                 onReturnClick = { navController.navigate(Routes.Menu.name) }
             )

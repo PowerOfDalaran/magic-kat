@@ -5,5 +5,6 @@ enum class Symbol(val reward: Int) {
     LEMON(2),
     STAR(5),
     DIAMOND(10),
-    SKULL(0)
+    SKULL(0),
+    UNKNOWN(-1)
 }

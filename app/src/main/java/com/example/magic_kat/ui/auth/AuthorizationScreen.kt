@@ -452,7 +452,9 @@ fun AuthorizationScreen(
                                     showIncorrectDataDialog = true
                                 }
                                 else{
-                                    onLoggedIn()
+                                    viewModel.register(username, email, telNumber, password){
+                                        onLoggedIn()
+                                    }
                                 }
                             },
                             modifier = Modifier
