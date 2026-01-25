@@ -66,11 +66,10 @@ fun CasinoPanel(
 
 @Composable
 fun AccountScreen(
+    viewModel: AccountViewModel = AccountViewModel(),
     onReturnClick: () -> Unit
 ) {
-    var username by remember { mutableStateOf("Daniel J. D'Arby") }
-    var email by remember { mutableStateOf("darby@gmail.com") }
-    var phone by remember { mutableStateOf("+48 236 367 556") }
+    val player by viewModel.player.collectAsState(initial = null)
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -125,25 +124,39 @@ fun AccountScreen(
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(
-                                text = username,
-                                color = Color.White,
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                letterSpacing = 1.sp
-                            )
+                            if (player != null) {
+                                Text(
+                                    text = "Username: ${player!!.name}",
+                                    color = Color.White,
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 1.sp
+                                )
 
-                            Text(
-                                text = email,
-                                color = Color.White.copy(alpha = 0.85f),
-                                fontSize = 14.sp
-                            )
+                                Text(
+                                    text = "Email: ${player!!.email}",
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    fontSize = 14.sp
+                                )
 
-                            Text(
-                                text = phone,
-                                color = Color.White.copy(alpha = 0.7f),
-                                fontSize = 13.sp
-                            )
+                                Text(
+                                    text = "Phone: ${player!!.phone}",
+                                    color = Color.White.copy(alpha = 0.7f),
+                                    fontSize = 13.sp
+                                )
+                                Text(
+                                    text = "Type: ${player!!.playerType}",
+                                    color = Color.White.copy(alpha = 0.7f),
+                                    fontSize = 13.sp
+                                )
+                            }
+                            else{
+                                Text(
+                                    text = "Not logged in",
+                                    color = Color.White.copy(alpha = 0.7f),
+                                    fontSize = 13.sp
+                                )
+                            }
                         }
                     }
                 }

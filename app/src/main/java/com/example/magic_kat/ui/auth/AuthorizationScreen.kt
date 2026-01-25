@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
@@ -39,6 +40,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.unit.sp
 import com.example.magic_kat.ui.home.PressableOutlineButton
 
@@ -119,6 +122,7 @@ fun CasinoPanel(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AuthorizationScreen(
+    viewModel: AuthorizationViewModel = viewModel(),
     onLoggedIn: () -> Unit
 ) {
     var selectedSection by rememberSaveable {
@@ -133,10 +137,13 @@ fun AuthorizationScreen(
                 modifier = Modifier.height(120.dp),
                 title = {
                     Text(
-                        text = if (selectedSection == AuthorizationSelection.LogIn)
+                        text = if (selectedSection == AuthorizationSelection.LogIn) {
                             "Log into your account"
-                        else
-                            "Register new account",
+                        } else if (selectedSection == AuthorizationSelection.Register){
+                            "Register new account"
+                        } else{
+                            "Log in as guest"
+                        },
                         fontSize = 36.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 2.sp,
@@ -156,6 +163,7 @@ fun AuthorizationScreen(
                         selectedSection = when(selectedSection) {
                             AuthorizationSelection.LogIn -> AuthorizationSelection.Register
                             AuthorizationSelection.Register -> AuthorizationSelection.LogIn
+                            AuthorizationSelection.GuestLogIn -> AuthorizationSelection.GuestLogIn
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -169,6 +177,29 @@ fun AuthorizationScreen(
                             "I don't have an account yet"
                         else
                             "I already have an account",
+                        color = Color.White.copy(alpha = 0.7f),
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 16.sp
+                    )
+                }
+
+                Spacer(Modifier.width(24.dp))
+
+                Button(
+                    onClick = {
+                        selectedSection = AuthorizationSelection.GuestLogIn
+                        viewModel.loginAsGuest {
+                            onLoggedIn()
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent
+                    ),
+                    elevation = ButtonDefaults.buttonElevation(0.dp),
+                    contentPadding = PaddingValues(0.dp)
+                ) {
+                    Text(
+                        text = "Play as Guest",
                         color = Color.White.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Medium,
                         fontSize = 16.sp
@@ -233,11 +264,30 @@ fun AuthorizationScreen(
                             textColorIdle = Color.White,
                             textColorPressed = Color(0xFFF63049),
                             borderColor = Color.White,
-                            onClick = onLoggedIn,
+                            onClick = {
+                                    viewModel.login(username, password){
+                                        onLoggedIn()
+                                    }
+                                },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(70.dp)
                         )
+                    }
+                }
+                AuthorizationSelection.GuestLogIn -> {
+                    Column(
+                        modifier = Modifier.padding(16.dp).fillMaxSize()
+                    ){
+                        Button(
+                            onClick = {
+                                viewModel.loginAsGuest {
+                                    onLoggedIn()
+                                }
+                            }
+                        ) {
+                            Text("Play as Guest")
+                        }
                     }
                 }
                 AuthorizationSelection.Register -> {

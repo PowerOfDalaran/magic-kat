@@ -187,6 +187,7 @@ fun ShopTile(
 
 @Composable
 fun CashierScreen(
+    viewModel: CashierViewModel = CashierViewModel(),
     onReturnClick: () -> Unit
 ) {
     var tokenAmount by remember { mutableStateOf(2137) }
@@ -248,19 +249,19 @@ fun CashierScreen(
                     ShopTile(
                         tokenAmount = 100,
                         priceText = "9,99 zł",
-                        onBuyClick = {}
+                        onBuyClick = {viewModel.addRealFunds(0.01f)}
                     )
                     Spacer(Modifier.height(16.dp))
                     ShopTile(
                         tokenAmount = 500,
                         priceText = "39,99 zł",
-                        onBuyClick = {}
+                        onBuyClick = {viewModel.addTestFunds(500f)}
                     )
                     Spacer(Modifier.height(16.dp))
                     ShopTile(
                         tokenAmount = 1000,
                         priceText = "79,99 zł",
-                        onBuyClick = {}
+                        onBuyClick = {viewModel.addTestFunds(1000f)}
                     )
                 }
             )

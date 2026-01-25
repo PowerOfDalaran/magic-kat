@@ -20,6 +20,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -29,12 +31,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.magic_kat.R
+import com.example.magic_kat.logic.gametypes.roulette.Color
+import com.example.magic_kat.logic.gametypes.roulette.RouletteBet
 
 @Composable
 fun RouletteScreen(
+    viewModel: RouletteViewModel,
     onCashierClick: () -> Unit,
     onReturnClick: () -> Unit
 ) {
+    val state by viewModel.state.collectAsState()
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color(0xFF8A244B)
@@ -85,8 +92,35 @@ fun RouletteScreen(
                     RoundedCornerShape(24.dp)
                 )
             ){
+                // RESULT
+                state.lastResult?.let {
+                    Text("Result: ${it.number} ${it.color}")
+                }
 
-        }
+                Spacer(Modifier.height(32.dp))
+
+                Button(onClick = {
+                    viewModel.placeBet(RouletteBet.Color(Color.RED, 10f))
+                }) { Text("Red 10") }
+
+                Button(onClick = {
+                    viewModel.placeBet(RouletteBet.Number(7, 5f))
+                }) { Text("7 for 5") }
+
+                Button(onClick = {
+                    viewModel.placeBet(RouletteBet.Even(20f))
+                }) { Text("Even 20") }
+
+                Spacer(Modifier.height(16.dp))
+
+                // SPIN BUTTON
+                Button(
+                    enabled = state.canSpin,
+                    onClick = { viewModel.spin() }
+                ) {
+                    Text("Spin")
+                }
+            }
         }
     }
 }

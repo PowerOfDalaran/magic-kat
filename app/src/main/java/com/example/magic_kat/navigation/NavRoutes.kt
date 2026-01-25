@@ -11,5 +11,6 @@ enum class Routes {
     Roulette,
     Scratch,
     Slots,
+    Rooms,
     Account
 }

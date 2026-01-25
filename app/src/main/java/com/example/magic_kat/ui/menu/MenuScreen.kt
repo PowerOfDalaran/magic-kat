@@ -234,6 +234,7 @@ fun MenuScreen(
     onRouletteClick: () -> Unit,
     onScratchClick: () -> Unit,
     onSlotsClick: () -> Unit,
+    onRoomsClicked: () -> Unit,
     onAccountClick: () -> Unit,
     onLogoutClick: () -> Unit
 ) {
@@ -350,6 +351,14 @@ fun MenuScreen(
                 gameName = "Slot machine",
                 onPlayClick = onSlotsClick
             )
+
+            /*
+            Button(
+                onClick = onRoomsClicked,
+            ){
+                Text("Browse Rooms")
+            }
+             */
         }
     }
 }
