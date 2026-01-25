@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -26,6 +27,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -46,6 +48,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.unit.sp
 import com.example.magic_kat.ui.home.PressableOutlineButton
+import com.example.magic_kat.ui.menu.NotImplementedDialog
 
 @Composable
 fun PressableOutlineButton(
@@ -93,6 +96,43 @@ fun PressableOutlineButton(
 }
 
 @Composable
+fun IncorrectDataDialog(
+    title: String,
+    content: String,
+    show: Boolean,
+    onDismiss: () -> Unit
+){
+    if(show){
+        AlertDialog(
+            containerColor = Color(0xFF8A244B),
+            onDismissRequest = onDismiss,
+            title = {
+                Text(
+                    title,
+                    color = Color(0xFFD4AF37),
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
+            text = {
+                Text(
+                    content,
+                    color = Color.White
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = onDismiss){
+                    Text(
+                        "Okey dokey",
+                        color = Color(0xFFD4AF37),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        )
+    }
+}
+
+@Composable
 fun CasinoPanel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
@@ -130,6 +170,21 @@ fun AuthorizationScreen(
     var selectedSection by rememberSaveable {
         mutableStateOf(AuthorizationSelection.LogIn)
     }
+
+    var showIncorrectDataDialog by remember { mutableStateOf(false) }
+    var dialogTitle by remember { mutableStateOf("Title") }
+    var dialogContent by remember { mutableStateOf("Content") }
+
+    val emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$"
+    val passwordRegex = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#\$%^&*]).{8,}\$"
+    val phoneRegex = """^((\+\d{1,2}\s?)?(\(\d{1,3}\)|\d{1,3})[\s.-]?\d{3}[\s.-]?\d{4})$"""
+
+    IncorrectDataDialog(
+        title = dialogTitle,
+        content = dialogContent,
+        show = showIncorrectDataDialog,
+        onDismiss = { showIncorrectDataDialog = false }
+    )
 
     Scaffold(
         containerColor = Color(0xFF8A244B),
@@ -220,10 +275,7 @@ fun AuthorizationScreen(
                 .fillMaxSize()
         ){
             var username by remember { mutableStateOf("") }
-            var telNumber by remember { mutableStateOf("") }
-            var email by remember { mutableStateOf("") }
             var password by remember { mutableStateOf("") }
-            var confirmPassword by remember { mutableStateOf("") }
 
             when(selectedSection){
                 AuthorizationSelection.LogIn -> {
@@ -282,6 +334,12 @@ fun AuthorizationScreen(
                     }
                 }
                 AuthorizationSelection.Register -> {
+                    var username by remember { mutableStateOf("") }
+                    var telNumber by remember { mutableStateOf("") }
+                    var email by remember { mutableStateOf("") }
+                    var password by remember { mutableStateOf("") }
+                    var confirmPassword by remember { mutableStateOf("") }
+
                     CasinoPanel(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -367,7 +425,36 @@ fun AuthorizationScreen(
                             textColorIdle = Color.White,
                             textColorPressed = Color(0xFFF63049),
                             borderColor = Color.White,
-                            onClick = onLoggedIn,
+                            onClick = {
+                                if (username.length !in 3..15){
+                                    dialogTitle = "Incorrect username"
+                                    dialogContent = "Username should be at least 3 characters long and no longer than 15 characters"
+                                    showIncorrectDataDialog = true
+                                }
+                                else if(!emailRegex.toRegex().matches(email)){
+                                    dialogTitle = "Incorrect email address"
+                                    dialogContent = ""
+                                    showIncorrectDataDialog = true
+                                }
+                                else if(!phoneRegex.toRegex().matches(telNumber)){
+                                    dialogTitle = "Incorrect phone number"
+                                    dialogContent = ""
+                                    showIncorrectDataDialog = true
+                                }
+                                else if(!passwordRegex.toRegex().matches(password)){
+                                    dialogTitle = "Incorrect password"
+                                    dialogContent = "Password must contain: \n-At least 8 characters long \n-At least one uppercase letter \n-At least one lowercase letter \n-At least one digit \n-At least one special character(@, #, $)"
+                                    showIncorrectDataDialog = true
+                                }
+                                else if(password != confirmPassword){
+                                    dialogTitle = "Passwords does not match"
+                                    dialogContent = ""
+                                    showIncorrectDataDialog = true
+                                }
+                                else{
+                                    onLoggedIn()
+                                }
+                            },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(70.dp)
