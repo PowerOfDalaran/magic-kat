@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -34,11 +35,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -185,6 +189,41 @@ fun GameCard(
     }
 }
 
+@Composable
+fun NotImplementedDialog(
+    show: Boolean,
+    onDismiss: () -> Unit
+){
+    if(show){
+        AlertDialog(
+            containerColor = Color(0xFF8A244B),
+            onDismissRequest = onDismiss,
+            title = {
+                Text(
+                    "Coming soon",
+                    color = Color(0xFFD4AF37),
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
+            text = {
+                Text(
+                    "This page is not implemented yet.",
+                    color = Color.White
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = onDismiss){
+                    Text(
+                        "Can't wait!",
+                        color = Color(0xFFD4AF37),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuScreen(
@@ -198,6 +237,13 @@ fun MenuScreen(
     onAccountClick: () -> Unit,
     onLogoutClick: () -> Unit
 ) {
+    var showNotImplementedDialog by remember { mutableStateOf(false) }
+
+    NotImplementedDialog(
+        show = showNotImplementedDialog,
+        onDismiss = { showNotImplementedDialog = false}
+    )
+
     Scaffold(
         containerColor = Color(0xFF8A244B),
         topBar = {
@@ -254,7 +300,7 @@ fun MenuScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         modifier = Modifier.fillMaxWidth()
                     ){
-                        IconButton(onClick = onShopClick) {
+                        IconButton(onClick = { showNotImplementedDialog = true }) {
                             Icon(painterResource(R.drawable.shop_icon), contentDescription = "Shop", tint = Color.White)
                         }
                         IconButton(onClick = onAccountClick) {
