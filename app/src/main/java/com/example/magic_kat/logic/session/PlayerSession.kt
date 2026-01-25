@@ -22,8 +22,9 @@ object PlayerSession {
     fun loginAsGuest() {
         _currentPlayer.value = Player(
             id = "GUEST",
-            name = "Guest",
-            balance = 100f,
+            name = "T. T. Darby",
+            email = "ttdarby@gmail.com",
+            balance = 100000f,
             playerType = PlayerType.GUEST
         )
     }

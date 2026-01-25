@@ -18,11 +18,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.R
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -40,8 +44,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -49,6 +57,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.unit.sp
 import com.example.magic_kat.ui.home.PressableOutlineButton
 import com.example.magic_kat.ui.menu.NotImplementedDialog
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 
 @Composable
 fun PressableOutlineButton(
@@ -94,7 +105,35 @@ fun PressableOutlineButton(
         )
     }
 }
+@Composable
+fun PasswordTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String = "Password",
+) {
+    var visible by remember { mutableStateOf(false) }
 
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        trailingIcon = {
+            IconButton(onClick = { visible = !visible }) {
+                Icon(
+                    imageVector = if (visible) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                    contentDescription = "Toggle password visibility"
+                )
+            }
+        },
+        singleLine = true,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(60.dp)
+            .background(Color(0xFF8A244B), RoundedCornerShape(12.dp))
+    )
+}
 @Composable
 fun IncorrectDataDialog(
     title: String,
@@ -302,18 +341,8 @@ fun AuthorizationScreen(
                         Spacer(Modifier.height(16.dp))
 
 
-                        OutlinedTextField(
-                            value = password,
-                            onValueChange = { password = it },
-                            label = { Text("Password", color = Color.White.copy(alpha = 0.7f)) },
-                            textStyle = TextStyle(color = Color.White, fontSize = 18.sp),
-                            placeholder = { Text("Enter password", color = Color.White.copy(alpha = 0.5f)) },
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(60.dp)
-                                .background(Color(0xFF8A244B), RoundedCornerShape(12.dp))
-                        )
+                        PasswordTextField(password, onValueChange = { password = it })
+
 
                         Spacer(Modifier.height(32.dp))
 
@@ -390,33 +419,13 @@ fun AuthorizationScreen(
 
                         Spacer(Modifier.height(16.dp))
 
-                        OutlinedTextField(
-                            value = password,
-                            onValueChange = { password = it },
-                            label = { Text("Password", color = Color.White.copy(alpha = 0.7f)) },
-                            textStyle = TextStyle(color = Color.White, fontSize = 18.sp),
-                            placeholder = { Text("Enter password", color = Color.White.copy(alpha = 0.5f)) },
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(60.dp)
-                                .background(Color(0xFF8A244B), RoundedCornerShape(12.dp))
-                        )
+                        PasswordTextField(password, onValueChange = { password = it })
+
 
                         Spacer(Modifier.height(16.dp))
 
-                        OutlinedTextField(
-                            value = confirmPassword,
-                            onValueChange = { confirmPassword = it },
-                            label = { Text("Confirm password", color = Color.White.copy(alpha = 0.7f)) },
-                            textStyle = TextStyle(color = Color.White, fontSize = 18.sp),
-                            placeholder = { Text("Enter confirm password", color = Color.White.copy(alpha = 0.5f)) },
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(60.dp)
-                                .background(Color(0xFF8A244B), RoundedCornerShape(12.dp))
-                        )
+                        PasswordTextField(confirmPassword, onValueChange = { confirmPassword = it }, label="Confirm password")
+
 
                         Spacer(Modifier.height(32.dp))
 
