@@ -7,29 +7,16 @@ import com.example.magic_kat.logic.services.MockAuthenticationService
 import com.example.magic_kat.logic.session.PlayerSession
 import kotlinx.coroutines.launch
 
-class AuthorizationViewModel : ViewModel() {
-
-    private val authService = MockAuthenticationService()
-
-    fun login(login: String, password: String, onSuccess: () -> Unit) {
-        viewModelScope.launch {
-            when (val result = authService.login(login, password)) {
-                is AuthResult.Success -> {
-                    PlayerSession.login(result.player)
-                    onSuccess()
-                }
-                is AuthResult.Error -> {
-                    println(result.message)
-                }
-            }
-        }
+class AuthorizationViewModel: ViewModel() {
+    fun loginAsGuest() {
+        PlayerSession.loginAsGuest()
+    }
+    fun loginAsHuman(username: String, password: String, onResult: (Boolean) -> Unit) {
+        PlayerSession.loginAsHuman(username, password, onResult)
+        //PlayerSession.loginAsHuman((1..1000000).random(), "TestHuman", 100f)
     }
 
-    fun loginAsGuest(onSuccess: () -> Unit) {
-        viewModelScope.launch {
-            val guest = authService.loginAsGuest()
-            PlayerSession.login(guest)
-            onSuccess()
-        }
+    fun registerUser(username: String, phoneNumber: String, email: String, password: String, onResult: (Boolean) -> Unit){
+        PlayerSession.registerUser(username, phoneNumber, email, password, onResult)
     }
 }

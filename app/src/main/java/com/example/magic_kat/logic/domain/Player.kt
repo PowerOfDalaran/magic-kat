@@ -1,7 +1,10 @@
 package com.example.magic_kat.logic.domain
 
+import android.widget.Toast
+import com.example.magic_kat.logic.session.FirestoreSession
+
 data class Player(
-    val id: Int,
+    val id: String,
     val name: String,
     val email: String,
     val phone: String,
@@ -9,11 +12,49 @@ data class Player(
     val playerType: PlayerType
 ){
     fun addBalance(amount: Float) {
-        balance += amount
+        val newBalance = this.balance + amount
+        FirestoreSession.updateBalance(
+            uid = this.id,
+            newBalance = newBalance,
+            onSuccess = {
+                // Handle success here
+                this.balance = newBalance
+                Toast.makeText(
+                    com.example.magic_kat.MagicKatApp.context,
+                    "Successfully added to balance",
+                    Toast.LENGTH_SHORT).show()
+            },
+            onError = { exception ->
+                // Handle error here
+                Toast.makeText(
+                    com.example.magic_kat.MagicKatApp.context,
+                    "Failed to update balance: ${exception.message}",
+                    Toast.LENGTH_SHORT).show()
+            }
+        )
     }
 
     fun subtractBalance(amount: Float) {
         require(balance >= amount) { "Insufficient balance" }
-        balance -= amount
+        val newBalance = this.balance - amount
+        FirestoreSession.updateBalance(
+            uid = this.id,
+            newBalance = newBalance,
+            onSuccess = {
+                // Handle success here
+                this.balance = newBalance
+                Toast.makeText(
+                    com.example.magic_kat.MagicKatApp.context,
+                    "Balance successfully charged",
+                    Toast.LENGTH_SHORT).show()
+            },
+            onError = { exception ->
+                // Handle error here
+                Toast.makeText(
+                    com.example.magic_kat.MagicKatApp.context,
+                    "Failed to charge balance: ${exception.message}",
+                    Toast.LENGTH_SHORT).show()
+            }
+        )
     }
 }

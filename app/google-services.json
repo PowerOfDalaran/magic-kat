@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "138443868667",
+    "project_id": "magic-kat",
+    "storage_bucket": "magic-kat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:138443868667:android:2c5a9859d8103adc56635e",
+        "android_client_info": {
+          "package_name": "com.example.magic_kat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClG7M1IjH8cw-X5HzT6W9akE757z-UCes"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

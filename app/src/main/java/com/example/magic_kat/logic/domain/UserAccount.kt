@@ -1,9 +1,10 @@
 package com.example.magic_kat.logic.domain
 
 data class UserAccount(
-    val uid: Int,
+    val uid: String,
     val email: String,
     val name: String,
-    val surname: String,
-    val phoneNumber: String
+    val phoneNumber: String,
+    val balance: Float,
+    val password: String?
 )
