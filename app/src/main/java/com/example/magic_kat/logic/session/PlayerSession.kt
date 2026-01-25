@@ -8,86 +8,33 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 import com.example.magic_kat.logic.session.FirestoreSession
+import kotlinx.coroutines.flow.StateFlow
 
 object PlayerSession {
 
-    private var _currentPlayer: Player? = null
-    val currentPlayer: Player
-        get() = requireNotNull(_currentPlayer) { "Player not logged in" }
+    private val _currentPlayer = MutableStateFlow<Player?>(null)
+    val currentPlayer: StateFlow<Player?> = _currentPlayer.asStateFlow()
+
+    fun login(player: Player) {
+        _currentPlayer.value = player
+    }
 
     fun loginAsGuest() {
-        this._currentPlayer = Player(
-            id = Int.MAX_VALUE.toString(),
-            name = "GUEST",
+        _currentPlayer.value = Player(
+            id = "GUEST",
+            name = "Guest",
             balance = 100f,
             playerType = PlayerType.GUEST
         )
     }
-    fun loginAsHuman(name: String, password: String, onResult: (Boolean) -> Unit) {
-        FirestoreSession.loginUser(name, password) { result ->
-            if (result == -1) {
-                Toast.makeText(
-                    com.example.magic_kat.MagicKatApp.context,
-                    "Wrong username and/or password",
-                    Toast.LENGTH_SHORT).show()
-                onResult(false)
-                return@loginUser
-            }
-
-            val user = result as com.example.magic_kat.logic.domain.UserAccount
-            _currentPlayer = Player(
-                id = user.uid,
-                name = user.name,
-                balance = user.balance,
-                playerType = PlayerType.HUMAN
-            )
-
-            onResult(true)
-        }
-    }
-
-    fun registerUser(username: String, phoneNumber: String, email: String, password: String, onResult: (Boolean) -> Unit){
-        FirestoreSession.registerUser(
-            UserAccount("", email, username, phoneNumber, 100.1f, password)) { result ->
-                if (result == -1){
-                    Toast.makeText(
-                        com.example.magic_kat.MagicKatApp.context,
-                        "Something went wrong with registration. Try again later.",
-                        Toast.LENGTH_SHORT).show()
-                    onResult(false)
-                    return@registerUser
-                }
-                if(result == 1){
-                    Toast.makeText(
-                        com.example.magic_kat.MagicKatApp.context,
-                        "Username is already used.",
-                        Toast.LENGTH_SHORT).show()
-                    onResult(false)
-                    return@registerUser
-                }
-                if (result == 2){
-                    Toast.makeText(
-                        com.example.magic_kat.MagicKatApp.context,
-                        "Email is already taken.",
-                        Toast.LENGTH_SHORT).show()
-                    onResult(false)
-                    return@registerUser
-                }
-                if (result == 0){
-                    Toast.makeText(
-                        com.example.magic_kat.MagicKatApp.context,
-                        "Registration was successful.",
-                        Toast.LENGTH_SHORT).show()
-                    onResult(true)
-                }
-
-            }
-    }
 
     fun logout() {
-        this._currentPlayer = null
+        _currentPlayer.value = null
     }
 
+    fun requirePlayer(): Player =
+        requireNotNull(_currentPlayer.value) { "Player not logged in" }
+
     fun isGuest(): Boolean =
-        _currentPlayer?.playerType == PlayerType.GUEST
+        _currentPlayer.value?.playerType == PlayerType.GUEST
 }
