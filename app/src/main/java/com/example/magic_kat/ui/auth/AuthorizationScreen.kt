@@ -214,7 +214,7 @@ fun AuthorizationScreen(
         bottomBar = {
             BottomAppBar(
                 containerColor = Color(0xFF8A244B)
-            ) {
+                ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth(),
@@ -323,10 +323,10 @@ fun AuthorizationScreen(
                             textColorPressed = Color(0xFFF63049),
                             borderColor = Color.White,
                             onClick = {
-                                viewModel.login(username, password){
-                                    onLoggedIn()
-                                }
-                            },
+                                    viewModel.login(username, password){
+                                        onLoggedIn()
+                                    }
+                                },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(70.dp)
@@ -452,9 +452,7 @@ fun AuthorizationScreen(
                                     showIncorrectDataDialog = true
                                 }
                                 else{
-                                    viewModel.register(username, email, telNumber, password) {
-                                        onLoggedIn()
-                                    }
+                                    onLoggedIn()
                                 }
                             },
                             modifier = Modifier
