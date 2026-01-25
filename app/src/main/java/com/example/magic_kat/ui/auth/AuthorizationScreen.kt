@@ -1,5 +1,6 @@
 package com.example.magic_kat.ui.auth
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -127,7 +128,13 @@ fun AuthorizationScreen(
                         Spacer(modifier = Modifier.fillMaxWidth()
                                                   .weight(1f))
                         Button(
-                            onClick = onLoggedIn,
+                            onClick = {
+                                viewModel.loginAsHuman(username, password) { success ->
+                                    if (success) {
+                                        onLoggedIn()
+                                    }
+                                }
+                            },
                             modifier = Modifier.fillMaxWidth()
                                 .weight(1f)
                         ){
@@ -191,7 +198,22 @@ fun AuthorizationScreen(
                         Spacer(modifier = Modifier.fillMaxWidth()
                             .weight(1f))
                         Button(
-                            onClick = onLoggedIn,
+                            onClick = {
+                                if(password.equals(confirmPassword)){
+                                    viewModel.registerUser(username, telNumber, email, password){ success ->
+                                        if (success){
+                                            onLoggedIn()
+                                        }
+                                    }
+                                }
+                                else{
+                                    Toast.makeText(
+                                        com.example.magic_kat.MagicKatApp.context,
+                                        "Passwords aren't equal",
+                                        Toast.LENGTH_SHORT).show()
+                                }
+
+                            },
                             modifier = Modifier.fillMaxWidth()
                                 .weight(1f)
                         ){
