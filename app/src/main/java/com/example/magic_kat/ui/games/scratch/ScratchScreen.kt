@@ -1,92 +1,110 @@
 package com.example.magic_kat.ui.games.scratch
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.magic_kat.R
+import com.example.magic_kat.logic.gametypes.scratchcard.Field
+import com.example.magic_kat.logic.gametypes.scratchcard.Symbol
 
 @Composable
 fun ScratchScreen(
+    viewModel: ScratchViewModel,
     onCashierClick: () -> Unit,
     onReturnClick: () -> Unit
 ) {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = Color(0xFF8A244B)
-    ){
-        Column(
+    val state by viewModel.state.collectAsState()
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Button(onClick = onReturnClick) { Text("Return") }
+            Text("Scratch Card", style = MaterialTheme.typography.headlineLarge)
+            Button(onClick = onCashierClick) { Text("Cashier") }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // 3x3 Scratch Card Grid
+        Card(
             modifier = Modifier
-                .background(Color(0xFF8A244B))
-                .padding(16.dp)
-        ){
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
-            ){
-                IconButton(onClick = onReturnClick){
-                    Icon(painterResource(R.drawable.return_icon), contentDescription = "Return to the menu", tint = Color.White)
+                .fillMaxWidth()
+                .height(400.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+        ) {
+            Column(
+                verticalArrangement = Arrangement.SpaceEvenly,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxSize().padding(16.dp)
+            ) {
+                val fields = state.fields
+                for (row in 0..2) {
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        for (col in 0..2) {
+                            val index = row * 3 + col
+                            val field = fields.getOrNull(index) ?: Field(Symbol.UNKNOWN, false)
+                            Button(
+                                onClick = { viewModel.scratch(index) },
+                                enabled = !field.isScratched,
+                                modifier = Modifier.size(80.dp)
+                            ) {
+                                Text(
+                                    text = if (field.isScratched) field.symbol.name else "?",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            }
+                        }
+                    }
                 }
-                Text(
-                    text = "Scratch Cards",
-                    fontSize = 36.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 2.sp,
-                    color = Color.White,
-                    maxLines = 2,
-                    lineHeight = 44.sp
-                )
             }
+        }
 
-            Spacer(modifier = Modifier.height(36.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFFF63049)
-                ),
-                shape = RoundedCornerShape(24.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(550.dp)
-                    .shadow(
-                        elevation = 12.dp,
-                        shape = RoundedCornerShape(24.dp),
-                        ambientColor = Color(0x66D4AF37),
-                        spotColor = Color(0x99FFD700)
-                    )
-                    .border(
-                        3.dp,
-                        Color(0xFFFFD700),
-                        RoundedCornerShape(24.dp)
-                    )
-            ){
-
+        // Bet buttons
+        Row(
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            state.supportedBets.forEach { bet ->
+                Button(
+                    onClick = { viewModel.placeBet(bet) },
+                    enabled = state.canBet
+                ) {
+                    Text("Bet $bet")
+                }
             }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = { viewModel.revealAll() },
+            enabled = state.canScratch,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Reveal / Finish")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        state.message?.let { msg ->
+            Text("Message: $msg")
+        }
+
+        state.reward?.let { r ->
+            Text("Reward: $r")
         }
     }
 }

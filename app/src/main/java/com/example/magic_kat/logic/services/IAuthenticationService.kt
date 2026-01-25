@@ -13,4 +13,6 @@ interface IAuthenticationService {
     suspend fun loginAsGuest(): Player
 
     suspend fun logout()
+
+    suspend fun register(username: String,email: String,phone: String,password: String): AuthResult
 }
