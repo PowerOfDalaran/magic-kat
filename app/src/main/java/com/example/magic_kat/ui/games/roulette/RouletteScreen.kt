@@ -54,17 +54,17 @@ fun RouletteScreen(
 
             Spacer(Modifier.height(32.dp))
 
-            // BET BUTTON
-            Button(
-                enabled = state.canBet,
-                onClick = {
-                    viewModel.placeBet(
-                        RouletteBet.Color(Color.RED, 10f)
-                    )
-                }
-            ) {
-                Text("Set Bet (RED 10)")
-            }
+            Button(onClick = {
+                viewModel.placeBet(RouletteBet.Color(Color.RED, 10f))
+            }) { Text("Red 10") }
+
+            Button(onClick = {
+                viewModel.placeBet(RouletteBet.Number(7, 5f))
+            }) { Text("7 for 5") }
+
+            Button(onClick = {
+                viewModel.placeBet(RouletteBet.Even(20f))
+            }) { Text("Even 20") }
 
             Spacer(Modifier.height(16.dp))
 

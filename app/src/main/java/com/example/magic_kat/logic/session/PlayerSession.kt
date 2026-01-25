@@ -4,6 +4,8 @@ import android.widget.Toast
 import com.example.magic_kat.logic.domain.Player
 import com.example.magic_kat.logic.domain.PlayerType
 import com.example.magic_kat.logic.domain.UserAccount
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 import com.example.magic_kat.logic.session.FirestoreSession
 
@@ -87,5 +89,5 @@ object PlayerSession {
     }
 
     fun isGuest(): Boolean =
-        this._currentPlayer?.playerType == PlayerType.GUEST
+        _currentPlayer?.playerType == PlayerType.GUEST
 }

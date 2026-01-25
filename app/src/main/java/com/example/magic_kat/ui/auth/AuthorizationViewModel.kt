@@ -1,7 +1,11 @@
 package com.example.magic_kat.ui.auth
-
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.magic_kat.logic.auth.AuthResult
+import com.example.magic_kat.logic.services.IAuthenticationService
+import com.example.magic_kat.logic.services.MockAuthenticationService
 import com.example.magic_kat.logic.session.PlayerSession
+import kotlinx.coroutines.launch
 
 class AuthorizationViewModel: ViewModel() {
     fun loginAsGuest() {
