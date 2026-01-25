@@ -1,6 +1,6 @@
 package com.example.magic_kat.logic.gametypes.roulette
 
-enum class Color {
+enum class RouletteColor {
     BLACK,
     RED,
     GREEN

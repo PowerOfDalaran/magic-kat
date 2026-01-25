@@ -3,7 +3,6 @@ package com.example.magic_kat.ui.games.roulette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,8 +30,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.magic_kat.R
-import com.example.magic_kat.logic.gametypes.roulette.Color
 import com.example.magic_kat.logic.gametypes.roulette.RouletteBet
+import com.example.magic_kat.logic.gametypes.roulette.RouletteColor
 
 @Composable
 fun RouletteScreen(
@@ -94,13 +93,13 @@ fun RouletteScreen(
             ){
                 // RESULT
                 state.lastResult?.let {
-                    Text("Result: ${it.number} ${it.color}")
+                    Text("Result: ${it.number} ${it.rouletteColor}")
                 }
 
                 Spacer(Modifier.height(32.dp))
 
                 Button(onClick = {
-                    viewModel.placeBet(RouletteBet.Color(Color.RED, 10f))
+                    viewModel.placeBet(RouletteBet.Color(RouletteColor.RED, 10f))
                 }) { Text("Red 10") }
 
                 Button(onClick = {

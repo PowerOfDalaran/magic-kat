@@ -40,7 +40,7 @@ class RouletteGame : IGame, IRoundBasedGame {
                 if (bet.number == result.number) 35f else 0f
 
             is RouletteBet.Color ->
-                if (bet.color == result.color) 2f else 0f
+                if (bet.rouletteColor == result.rouletteColor) 2f else 0f
 
             is RouletteBet.Even ->
                 if (result.number != 0 && result.number % 2 == 0) 2f else 0f

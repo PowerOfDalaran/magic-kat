@@ -14,6 +14,8 @@ class MockAuthenticationService : IAuthenticationService {
         val player = Player(
             id = (1..1_000_000).random(),
             name = login,
+            email = "example@gmail.com",
+            phone = "123 456 789",
             balance = 100f,
             playerType = PlayerType.HUMAN
         )
@@ -25,6 +27,8 @@ class MockAuthenticationService : IAuthenticationService {
         Player(
             id = -1,
             name = "GUEST",
+            email = "example@gmail.com",
+            phone = "123 456 789",
             balance = 100f,
             playerType = PlayerType.GUEST
         )

@@ -28,10 +28,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,7 +41,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.magic_kat.R
-import com.example.magic_kat.ui.auth.AuthorizationSelection
 
 @Composable
 fun CasinoPanel(
@@ -124,7 +122,7 @@ fun PressableOutlineButton(
 
 @Composable
 fun ShopTile(
-    tokenAmount: Int,
+    tokenAmount: Float,
     priceText: String,
     onBuyClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -190,7 +188,7 @@ fun CashierScreen(
     viewModel: CashierViewModel = CashierViewModel(),
     onReturnClick: () -> Unit
 ) {
-    var tokenAmount by remember { mutableStateOf(2137) }
+    val player by viewModel.player.collectAsState(initial = null)
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -227,12 +225,23 @@ fun CashierScreen(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.fillMaxWidth()
             ){
-                Text(
-                    text = tokenAmount.toString(),
-                    fontSize = 48.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = Color.White,
-                )
+                if (player != null){
+                    Text(
+                        text = player!!.balance.toString(),
+                        fontSize = 48.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color.White,
+                    )
+                }
+                else{
+                    Text(
+                        text = "-",
+                        fontSize = 48.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color.White,
+                    )
+                }
+
                 Spacer(Modifier.width(8.dp))
                 Icon(painterResource(
                     R.drawable.chip_icon),
@@ -247,21 +256,21 @@ fun CashierScreen(
             CasinoPanel(
                 content = {
                     ShopTile(
-                        tokenAmount = 100,
-                        priceText = "9,99 zł",
+                        tokenAmount = 0.01f,
+                        priceText = "0,01 zł (Real)",
                         onBuyClick = {viewModel.addRealFunds(0.01f)}
                     )
                     Spacer(Modifier.height(16.dp))
                     ShopTile(
-                        tokenAmount = 500,
-                        priceText = "39,99 zł",
-                        onBuyClick = {viewModel.addTestFunds(500f)}
+                        tokenAmount = 50f,
+                        priceText = "50 zł (Test)",
+                        onBuyClick = {viewModel.addTestFunds(50f)}
                     )
                     Spacer(Modifier.height(16.dp))
                     ShopTile(
-                        tokenAmount = 1000,
-                        priceText = "79,99 zł",
-                        onBuyClick = {viewModel.addTestFunds(1000f)}
+                        tokenAmount = 100f,
+                        priceText = "100 zł (Test)",
+                        onBuyClick = {viewModel.addTestFunds(100f)}
                     )
                 }
             )

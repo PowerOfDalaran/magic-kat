@@ -5,10 +5,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -158,52 +160,56 @@ fun AuthorizationScreen(
             BottomAppBar(
                 containerColor = Color(0xFF8A244B)
                 ) {
-                Button(
-                    onClick = {
-                        selectedSection = when(selectedSection) {
-                            AuthorizationSelection.LogIn -> AuthorizationSelection.Register
-                            AuthorizationSelection.Register -> AuthorizationSelection.LogIn
-                            AuthorizationSelection.GuestLogIn -> AuthorizationSelection.GuestLogIn
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Transparent
-                    ),
-                    elevation = ButtonDefaults.buttonElevation(0.dp),
-                    contentPadding = PaddingValues(0.dp)
-                ) {
-                    Text(
-                        text = if (selectedSection == AuthorizationSelection.LogIn)
-                            "I don't have an account yet"
-                        else
-                            "I already have an account",
-                        color = Color.White.copy(alpha = 0.7f),
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 16.sp
-                    )
-                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ){
+                    Button(
+                        onClick = {
+                            selectedSection = when(selectedSection) {
+                                AuthorizationSelection.LogIn -> AuthorizationSelection.Register
+                                AuthorizationSelection.Register -> AuthorizationSelection.LogIn
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Transparent
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(0.dp),
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Text(
+                            text = if (selectedSection == AuthorizationSelection.LogIn)
+                                "I don't have an account yet"
+                            else
+                                "I already have an account",
+                            color = Color.White.copy(alpha = 0.7f),
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 16.sp
+                        )
+                    }
 
-                Spacer(Modifier.width(24.dp))
 
-                Button(
-                    onClick = {
-                        selectedSection = AuthorizationSelection.GuestLogIn
-                        viewModel.loginAsGuest {
-                            onLoggedIn()
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Transparent
-                    ),
-                    elevation = ButtonDefaults.buttonElevation(0.dp),
-                    contentPadding = PaddingValues(0.dp)
-                ) {
-                    Text(
-                        text = "Play as Guest",
-                        color = Color.White.copy(alpha = 0.7f),
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 16.sp
-                    )
+                    Button(
+                        onClick = {
+                            viewModel.loginAsGuest {
+                                onLoggedIn()
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Transparent
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(0.dp),
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Text(
+                            text = "Play as Guest",
+                            color = Color.White.copy(alpha = 0.7f),
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 16.sp
+                        )
+                    }
                 }
             }
         }
@@ -273,21 +279,6 @@ fun AuthorizationScreen(
                                 .fillMaxWidth()
                                 .height(70.dp)
                         )
-                    }
-                }
-                AuthorizationSelection.GuestLogIn -> {
-                    Column(
-                        modifier = Modifier.padding(16.dp).fillMaxSize()
-                    ){
-                        Button(
-                            onClick = {
-                                viewModel.loginAsGuest {
-                                    onLoggedIn()
-                                }
-                            }
-                        ) {
-                            Text("Play as Guest")
-                        }
                     }
                 }
                 AuthorizationSelection.Register -> {

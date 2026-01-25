@@ -6,7 +6,7 @@ import com.example.magic_kat.logic.services.TestPaymentService
 import com.example.magic_kat.logic.session.PlayerSession
 
 class CashierViewModel : ViewModel() {
-
+    val player = PlayerSession.currentPlayer
     private val testPaymentService = TestPaymentService()
     private val realPaymentService = RealPaymentService()
 
