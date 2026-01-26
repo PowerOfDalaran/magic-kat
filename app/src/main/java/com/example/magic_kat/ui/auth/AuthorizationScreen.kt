@@ -336,9 +336,9 @@ fun AuthorizationScreen(
                         OutlinedTextField(
                             value = username,
                             onValueChange = { username = it },
-                            label = { Text("Username", color = Color.White.copy(alpha = 0.7f)) },
+                            label = { Text("Email", color = Color.White.copy(alpha = 0.7f)) },
                             textStyle = TextStyle(color = Color.White, fontSize = 18.sp),
-                            placeholder = { Text("Enter username", color = Color.White.copy(alpha = 0.5f)) },
+                            placeholder = { Text("Enter your email", color = Color.White.copy(alpha = 0.5f)) },
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
