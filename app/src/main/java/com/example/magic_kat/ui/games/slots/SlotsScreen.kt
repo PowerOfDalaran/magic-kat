@@ -34,6 +34,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.R
 import com.example.magic_kat.ui.theme.DarkGold
 import com.example.magic_kat.ui.theme.Gold
@@ -60,7 +61,10 @@ fun SlotsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                IconButton(onClick = onReturnClick) {
+                IconButton(onClick = {
+                    AudioManager.playClick()
+                    onReturnClick()
+                }) {
                     Icon(painterResource(R.drawable.return_icon), contentDescription = "Return", tint = Color.White)
                 }
                 Text(
@@ -113,7 +117,10 @@ fun SlotsScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 listOf(0.1f, 0.5f, 1f, 2f, 5f).forEach { bet ->
-                    Button(onClick = { viewModel.setBet(bet) }) {
+                    Button(onClick = {
+                        AudioManager.playClick()
+                        viewModel.setBet(bet)
+                    }) {
                         Text("$bet")
                     }
                 }
@@ -123,7 +130,10 @@ fun SlotsScreen(
 
             // Spin button
             Button(
-                onClick = { viewModel.spin() },
+                onClick = {
+                    AudioManager.playResult()
+                    viewModel.spin()
+                },
                 enabled = state.canSpin,
                 modifier = Modifier.fillMaxWidth()
             ) {

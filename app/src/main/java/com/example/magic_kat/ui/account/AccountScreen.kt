@@ -33,6 +33,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.R
 
 @Composable
@@ -86,7 +87,10 @@ fun AccountScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ){
-                IconButton(onClick = onReturnClick){
+                IconButton(onClick = {
+                    AudioManager.playClick()
+                    onReturnClick()
+                }){
                     Icon(painterResource(R.drawable.return_icon), contentDescription = "Return to the menu", tint = Color.White)
                 }
                 Text(

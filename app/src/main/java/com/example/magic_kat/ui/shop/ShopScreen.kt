@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.magic_kat.AudioManager
 
 @Composable
 fun ShopScreen(
@@ -31,7 +32,10 @@ fun ShopScreen(
                 modifier = Modifier.weight(2f)
             ){
                 Button(
-                    onClick = onReturnClick,
+                    onClick = {
+                        AudioManager.playClick()
+                        onReturnClick()
+                    },
                     modifier = Modifier.weight(1f)
                 ){
                     Text("Return")

@@ -60,6 +60,7 @@ import com.example.magic_kat.ui.menu.NotImplementedDialog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import com.example.magic_kat.AudioManager
 
 @Composable
 fun PressableOutlineButton(
@@ -120,7 +121,10 @@ fun PasswordTextField(
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         trailingIcon = {
-            IconButton(onClick = { visible = !visible }) {
+            IconButton(onClick = {
+                AudioManager.playClick()
+                visible = !visible
+            }) {
                 Icon(
                     imageVector = if (visible) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
                     contentDescription = "Toggle password visibility"
@@ -159,7 +163,10 @@ fun IncorrectDataDialog(
                 )
             },
             confirmButton = {
-                TextButton(onClick = onDismiss){
+                TextButton(onClick = {
+                    AudioManager.playClick()
+                    onDismiss()
+                }){
                     Text(
                         "Okey dokey",
                         color = Color(0xFFD4AF37),
@@ -262,6 +269,7 @@ fun AuthorizationScreen(
                 ){
                     Button(
                         onClick = {
+                            AudioManager.playClick()
                             selectedSection = when(selectedSection) {
                                 AuthorizationSelection.LogIn -> AuthorizationSelection.Register
                                 AuthorizationSelection.Register -> AuthorizationSelection.LogIn
@@ -287,6 +295,7 @@ fun AuthorizationScreen(
 
                     Button(
                         onClick = {
+                            AudioManager.playClick()
                             viewModel.loginAsGuest {
                                 onLoggedIn()
                             }
@@ -352,6 +361,7 @@ fun AuthorizationScreen(
                             textColorPressed = Color(0xFFF63049),
                             borderColor = Color.White,
                             onClick = {
+                                    AudioManager.playClick()
                                     viewModel.login(username, password){
                                         onLoggedIn()
                                     }
@@ -435,6 +445,7 @@ fun AuthorizationScreen(
                             textColorPressed = Color(0xFFF63049),
                             borderColor = Color.White,
                             onClick = {
+                                AudioManager.playClick()
                                 if (username.length !in 3..15){
                                     dialogTitle = "Incorrect username"
                                     dialogContent = "Username should be at least 3 characters long and no longer than 15 characters"

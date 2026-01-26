@@ -23,9 +23,25 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        AudioManager.playMusic(this, R.raw.background_sound)
+
         setContent {
             MyApp()
         }
+    }
+
+    override fun onResume(){
+        super.onResume()
+        AudioManager.setMusicVolume(1f)
+    }
+    override fun onPause(){
+        super.onPause()
+        AudioManager.setMusicVolume(0f)
+    }
+    override fun onDestroy(){
+        super.onDestroy()
+        AudioManager.stopMusic()
     }
 }
 

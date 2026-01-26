@@ -40,6 +40,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.R
 
 @Composable
@@ -198,74 +200,74 @@ fun CheckboxSettingRow(
 
 @Composable
 fun SettingsScreen(
-    onReturnClick: () -> Unit
+    onReturnClick: () -> Unit,
+    viewModel: SettingsViewModel = viewModel()
 ) {
-    var sliderValue by remember { mutableStateOf(100f) }
-    var textFieldValue by remember { mutableStateOf("") }
-    var checkboxValue by remember { mutableStateOf(false) }
-
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color(0xFF8A244B)
-    ){
+    ) {
         Column(
             modifier = Modifier
                 .background(Color(0xFF8A244B))
                 .padding(16.dp)
-        ){
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
-
-            ){
-                IconButton(onClick = onReturnClick){
-                    Icon(painterResource(R.drawable.return_icon), contentDescription = "Return to the menu", tint = Color.White)
+            ) {
+                IconButton(onClick = {
+                    AudioManager.playClick()
+                    onReturnClick()
+                }) {
+                    Icon(
+                        painterResource(R.drawable.return_icon),
+                        contentDescription = "Return to the menu",
+                        tint = Color.White
+                    )
                 }
+
                 Text(
                     text = "Settings",
                     fontSize = 36.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 2.sp,
-                    color = Color.White,
-                    maxLines = 2,
-                    lineHeight = 44.sp
+                    color = Color.White
                 )
             }
 
             Spacer(Modifier.height(24.dp))
 
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
 
                 item {
                     SliderSettingRow(
-                        title = "Slider setting",
-                        value = sliderValue,
-                        onValueChange = { sliderValue = it }
+                        title = "Master volume",
+                        value = viewModel.masterVolume * 100,
+                        onValueChange = viewModel::onMasterVolumeChange
                     )
                 }
 
-
                 item {
-                    TextSettingRow(
-                        title = "Text field setting",
-                        value = textFieldValue,
-                        onValueChange = { textFieldValue = it },
-                        placeholder = "Enter value"
+                    SliderSettingRow(
+                        title = "Music volume",
+                        value = viewModel.musicVolume * 100,
+                        onValueChange = viewModel::onMusicVolumeChange
                     )
                 }
 
-
                 item {
-                    CheckboxSettingRow(
-                        title = "Checkbox setting",
-                        checked = checkboxValue,
-                        onCheckedChange = { checkboxValue = it }
+                    SliderSettingRow(
+                        title = "Sound effects volume",
+                        value = viewModel.sfxVolume * 100,
+                        onValueChange = {
+                            viewModel.onSfxVolumeChange(it)
+                            AudioManager.playClick() // feedback
+                        }
                     )
                 }
             }

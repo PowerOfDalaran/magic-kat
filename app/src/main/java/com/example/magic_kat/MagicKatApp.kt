@@ -20,7 +20,7 @@ class MagicKatApp: Application() {
 
     override fun onCreate() {
         super.onCreate()
-
+        AudioManager.init(this)
         initGameRooms()
     }
 

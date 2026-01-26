@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.ui.theme.Gold
 import com.example.magic_kat.ui.theme.DarkGold
 import com.example.magic_kat.ui.theme.LightGold
@@ -201,7 +202,10 @@ fun HomeScreen(
                     textColorIdle = Color.White,
                     textColorPressed = Color(0xFFF63049),
                     borderColor = Color.White,
-                    onClick = onStartClick,
+                    onClick = {
+                        AudioManager.playClick()
+                        onStartClick()
+                    },
                     modifier = Modifier
                         .fillMaxWidth(0.8f)
                         .height(70.dp)

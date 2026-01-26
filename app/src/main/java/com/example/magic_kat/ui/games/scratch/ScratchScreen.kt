@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.logic.gametypes.scratchcard.Field
 import com.example.magic_kat.logic.gametypes.scratchcard.Symbol
 
@@ -26,9 +27,15 @@ fun ScratchScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Button(onClick = onReturnClick) { Text("Return") }
+            Button(onClick = {
+                AudioManager.playClick()
+                onReturnClick()
+            }) { Text("Return") }
             Text("Scratch Card", style = MaterialTheme.typography.headlineLarge)
-            Button(onClick = onCashierClick) { Text("Cashier") }
+            Button(onClick = {
+                AudioManager.playClick()
+                onCashierClick()
+            }) { Text("Cashier") }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -55,7 +62,10 @@ fun ScratchScreen(
                             val index = row * 3 + col
                             val field = fields.getOrNull(index) ?: Field(Symbol.UNKNOWN, false)
                             Button(
-                                onClick = { viewModel.scratch(index) },
+                                onClick = {
+                                    AudioManager.playClick()
+                                    viewModel.scratch(index)
+                                },
                                 enabled = !field.isScratched,
                                 modifier = Modifier.size(80.dp)
                             ) {
@@ -79,7 +89,10 @@ fun ScratchScreen(
         ) {
             state.supportedBets.forEach { bet ->
                 Button(
-                    onClick = { viewModel.placeBet(bet) },
+                    onClick = {
+                        AudioManager.playClick()
+                        viewModel.placeBet(bet)
+                    },
                     enabled = state.canBet
                 ) {
                     Text("Bet $bet")
@@ -90,7 +103,10 @@ fun ScratchScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = { viewModel.revealAll() },
+            onClick = {
+                AudioManager.playResult()
+                viewModel.revealAll()
+            },
             enabled = state.canScratch,
             modifier = Modifier.fillMaxWidth()
         ) {

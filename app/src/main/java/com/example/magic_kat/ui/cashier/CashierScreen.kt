@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.R
 
 @Composable
@@ -174,7 +175,10 @@ fun ShopTile(
                 textColorIdle = Color.White,
                 textColorPressed = Color(0xFFF63049),
                 borderColor = Color.White,
-                onClick = onBuyClick,
+                onClick = {
+                    AudioManager.playClick()
+                    onBuyClick()
+                },
                 modifier = Modifier
                     .height(44.dp)
                     .width(135.dp)
@@ -204,7 +208,10 @@ fun CashierScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ){
-                IconButton(onClick = onReturnClick){
+                IconButton(onClick = {
+                    AudioManager.playClick()
+                    onReturnClick()
+                }){
                     Icon(painterResource(R.drawable.return_icon), contentDescription = "Return to the menu", tint = Color.White)
                 }
                 Text(

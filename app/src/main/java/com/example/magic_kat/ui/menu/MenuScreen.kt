@@ -56,6 +56,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.R
 
 @Composable
@@ -258,7 +259,10 @@ fun MenuScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = Modifier.fillMaxWidth()
                         ){
-                            IconButton(onClick = onLogoutClick) {
+                            IconButton(onClick = {
+                                AudioManager.playClick()
+                                onLogoutClick()
+                            }) {
                                 Icon(painterResource(R.drawable.return_icon), contentDescription = "Log out", tint = Color.White)
                             }
 
@@ -274,7 +278,10 @@ fun MenuScreen(
                             )
 
 
-                            IconButton(onClick = onSettingsClick) {
+                            IconButton(onClick = {
+                                AudioManager.playClick()
+                                onSettingsClick()
+                            }) {
                                 Icon(painterResource(R.drawable.settings_icon), contentDescription = "Settings", tint = Color.White)
                             }
                         }
@@ -301,13 +308,22 @@ fun MenuScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         modifier = Modifier.fillMaxWidth()
                     ){
-                        IconButton(onClick = { showNotImplementedDialog = true }) {
+                        IconButton(onClick = {
+                            AudioManager.playClick()
+                            showNotImplementedDialog = true
+                        }) {
                             Icon(painterResource(R.drawable.shop_icon), contentDescription = "Shop", tint = Color.White)
                         }
-                        IconButton(onClick = onAccountClick) {
+                        IconButton(onClick = {
+                            AudioManager.playClick()
+                            onAccountClick()
+                        }) {
                             Icon(painterResource(R.drawable.user_icon), contentDescription = "Account", tint = Color.White)
                         }
-                        IconButton(onClick = onCashierClick) {
+                        IconButton(onClick = {
+                            AudioManager.playClick()
+                            onCashierClick()
+                        }) {
                             Icon(painterResource(R.drawable.wallet_icon), contentDescription = "Cashier", tint = Color.White)
                         }
                     }
@@ -331,34 +347,38 @@ fun MenuScreen(
             GameCard(
                 R.drawable.cards_icon,
                 gameName = "Blackjack",
-                onPlayClick = onBlackjackClick
+                onPlayClick = {
+                    AudioManager.playClick()
+                    onBlackjackClick()
+                }
             )
 
             GameCard(
                 R.drawable.roulette_icon,
                 gameName = "Roulette",
-                onPlayClick = onRouletteClick
+                onPlayClick = {
+                    AudioManager.playClick()
+                    onRouletteClick()
+                }
             )
 
             GameCard(
                 R.drawable.square_icon,
                 gameName = "Scratch cards",
-                onPlayClick = onScratchClick
+                onPlayClick = {
+                    AudioManager.playClick()
+                    onScratchClick()
+                }
             )
 
             GameCard(
                 R.drawable.slots_icon,
                 gameName = "Slot machine",
-                onPlayClick = onSlotsClick
+                onPlayClick = {
+                    AudioManager.playClick()
+                    onSlotsClick()
+                }
             )
-
-            /*
-            Button(
-                onClick = onRoomsClicked,
-            ){
-                Text("Browse Rooms")
-            }
-             */
         }
     }
 }

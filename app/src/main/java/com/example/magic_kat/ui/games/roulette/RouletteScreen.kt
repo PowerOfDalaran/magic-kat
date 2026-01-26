@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.magic_kat.AudioManager
 import com.example.magic_kat.R
 import com.example.magic_kat.logic.gametypes.roulette.RouletteBet
 import com.example.magic_kat.logic.gametypes.roulette.RouletteColor
@@ -76,7 +77,10 @@ fun dataDialog(
                 )
             },
             confirmButton = {
-                TextButton(onClick = onDismiss){
+                TextButton(onClick = {
+                    AudioManager.playClick()
+                    onDismiss()
+                }){
                     Text(
                         "Okey dokey",
                         color = Color(0xFFD4AF37),
@@ -173,7 +177,10 @@ fun RouletteScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ){
-                IconButton(onClick = onReturnClick){
+                IconButton(onClick = {
+                    AudioManager.playClick()
+                    onReturnClick()
+                }){
                     Icon(
                         painterResource(R.drawable.return_icon),
                         contentDescription = "Return",
@@ -250,6 +257,7 @@ fun RouletteScreen(
                                 textColorPressed = Color.White,
                                 borderColor = Color.White,
                                 onClick = {
+                                    AudioManager.playClick()
                                     val num = numberInput.toIntOrNull()
                                     if (num != null && num in 1..36) {
                                         viewModel.placeBet(RouletteBet.Number(num, selectedAmount))
@@ -265,13 +273,15 @@ fun RouletteScreen(
 
                         Spacer(Modifier.height(8.dp))
 
-                        // --- WYBÓR WARTOŚCI Z LISTY ---
                         Text("Select bet amount:", color = Color.White)
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             availableAmounts.forEach { amount ->
                                 val isSelected = amount == selectedAmount
                                 Button(
-                                    onClick = { selectedAmount = amount },
+                                    onClick = {
+                                        AudioManager.playClick()
+                                        selectedAmount = amount
+                                    },
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = if (isSelected) Color.Yellow else Color(0xFF8A244B),
                                         contentColor = if (isSelected) Color.Black else Color.White
@@ -288,7 +298,6 @@ fun RouletteScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // --- BET ON COLOR ---
                     Text("Bet on color:", color = Color.White)
                     Row {
                         PressableOutlineButton(
@@ -296,7 +305,10 @@ fun RouletteScreen(
                             textColorIdle = Color.White,
                             textColorPressed = Color.White,
                             borderColor = Color.White,
-                            onClick = { viewModel.placeBet(RouletteBet.Color(RouletteColor.RED, 10f)) }
+                            onClick = {
+                                AudioManager.playClick()
+                                viewModel.placeBet(RouletteBet.Color(RouletteColor.RED, 10f))
+                            }
                         )
                         Spacer(Modifier.width(8.dp))
                         PressableOutlineButton(
@@ -304,13 +316,15 @@ fun RouletteScreen(
                             textColorIdle = Color.White,
                             textColorPressed = Color.White,
                             borderColor = Color.White,
-                            onClick = { viewModel.placeBet(RouletteBet.Color(RouletteColor.BLACK, 10f)) }
+                            onClick = {
+                                AudioManager.playClick()
+                                viewModel.placeBet(RouletteBet.Color(RouletteColor.BLACK, 10f))
+                            }
                         )
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // --- EVEN/ODD ---
                     Text("Bet Even/Odd:", color = Color.White)
                     Row {
                         PressableOutlineButton(
@@ -318,7 +332,10 @@ fun RouletteScreen(
                             textColorIdle = Color.White,
                             textColorPressed = Color.White,
                             borderColor = Color.White,
-                            onClick = { viewModel.placeBet(RouletteBet.Even(20f)) }
+                            onClick = {
+                                AudioManager.playClick()
+                                viewModel.placeBet(RouletteBet.Even(20f))
+                            }
                         )
                         Spacer(Modifier.width(8.dp))
                         PressableOutlineButton(
@@ -326,13 +343,15 @@ fun RouletteScreen(
                             textColorIdle = Color.White,
                             textColorPressed = Color(0xFFF63049),
                             borderColor = Color.White,
-                            onClick = { viewModel.placeBet(RouletteBet.Odd(20f)) }
+                            onClick = {
+                                AudioManager.playClick()
+                                viewModel.placeBet(RouletteBet.Odd(20f))
+                            }
                         )
                     }
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // --- DISPLAY CURRENT BETS AS CHIPS ---
                     Text("Current Bets:", color = Color.White, fontWeight = FontWeight.Bold)
                     FlowRow(
                         modifier = Modifier.padding(vertical = 8.dp)
@@ -360,9 +379,9 @@ fun RouletteScreen(
 
                     Spacer(modifier = Modifier.height(32.dp))
 
-                    // --- SPIN BUTTON ---
                     Button(
                         onClick = {
+                            AudioManager.playResult()
                             val result = viewModel.spin()
                             result?.let {
                                 showDataDialog = true
