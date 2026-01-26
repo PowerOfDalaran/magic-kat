@@ -26,10 +26,13 @@ data class Player(
                 onSuccess = {
                     // Handle success here
                     this.balance = newBalance
-                    Toast.makeText(
-                        com.example.magic_kat.MagicKatApp.context,
-                        "Successfully added $amount to balance",
-                        Toast.LENGTH_SHORT).show()
+                    if (amount>0) {
+                        Toast.makeText(
+                            com.example.magic_kat.MagicKatApp.context,
+                            "Successfully added $amount to balance",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 },
                 onError = { exception ->
                     // Handle error here
@@ -42,10 +45,13 @@ data class Player(
         }
         else {
             this.balance += amount
-            Toast.makeText(
-                com.example.magic_kat.MagicKatApp.context,
-                "Successfully added $amount to balance",
-                Toast.LENGTH_SHORT).show()
+            if (amount>0) {
+                Toast.makeText(
+                    com.example.magic_kat.MagicKatApp.context,
+                    "Successfully added $amount to balance",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
     }
 
