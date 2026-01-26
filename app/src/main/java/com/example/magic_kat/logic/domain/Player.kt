@@ -1,6 +1,9 @@
 package com.example.magic_kat.logic.domain
 
 import android.widget.Toast
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.example.magic_kat.logic.session.FirestoreSession
 
 data class Player(
@@ -8,9 +11,12 @@ data class Player(
     val name: String,
     val email: String = "example@example.com",
     val phone: String = "123 456 789",
-    var balance: Float,
+    var initialBalance: Float,
     val playerType: PlayerType
 ){
+    var balance by mutableStateOf(initialBalance)
+        private set
+
     fun addBalance(amount: Float) {
         if (playerType == PlayerType.HUMAN) {
             val newBalance = this.balance + amount

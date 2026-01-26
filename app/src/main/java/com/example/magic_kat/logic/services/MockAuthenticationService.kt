@@ -18,7 +18,7 @@ class MockAuthenticationService : IAuthenticationService {
             name = login,
             email = "example@gmail.com",
             phone = "123 456 789",
-            balance = 100f,
+            initialBalance = 100f,
             playerType = PlayerType.HUMAN
         )
 
@@ -31,7 +31,7 @@ class MockAuthenticationService : IAuthenticationService {
             name = "GUEST",
             email = "example@gmail.com",
             phone = "123 456 789",
-            balance = 100f,
+            initialBalance = 100f,
             playerType = PlayerType.GUEST
         )
     override suspend fun register(
@@ -44,7 +44,7 @@ class MockAuthenticationService : IAuthenticationService {
                 Player(
                     id = (1..1000000).random().toString(),
                     name = username,
-                    balance = 100f,
+                    initialBalance = 100f,
                     playerType = PlayerType.HUMAN
                 )
             )

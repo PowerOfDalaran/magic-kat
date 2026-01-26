@@ -24,7 +24,7 @@ object PlayerSession {
             id = "GUEST",
             name = "T. T. Darby",
             email = "ttdarby@gmail.com",
-            balance = 100000f,
+            initialBalance = 100000f,
             playerType = PlayerType.GUEST
         )
     }

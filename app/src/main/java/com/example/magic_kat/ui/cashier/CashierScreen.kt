@@ -263,9 +263,9 @@ fun CashierScreen(
             CasinoPanel(
                 content = {
                     ShopTile(
-                        tokenAmount = 0.01f,
-                        priceText = "0,01 zł (Real)",
-                        onBuyClick = {viewModel.addRealFunds(0.01f)}
+                        tokenAmount = 10f,
+                        priceText = "10 zł (Test)",
+                        onBuyClick = {viewModel.addRealFunds(10f)}
                     )
                     Spacer(Modifier.height(16.dp))
                     ShopTile(

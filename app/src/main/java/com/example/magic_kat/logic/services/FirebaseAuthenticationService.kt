@@ -31,7 +31,7 @@ class FirebaseAuthenticationService : IAuthenticationService {
             val player = Player(
                 id = uid,
                 name = snapshot.getString("username") ?: "Player",
-                balance = snapshot.getDouble("balance")?.toFloat() ?: 0f,
+                initialBalance = snapshot.getDouble("balance")?.toFloat() ?: 0f,
                 playerType = PlayerType.HUMAN
             )
 
@@ -73,7 +73,7 @@ class FirebaseAuthenticationService : IAuthenticationService {
                 Player(
                     id = uid,
                     name = username,
-                    balance = 100f,
+                    initialBalance = 100f,
                     playerType = PlayerType.HUMAN
                 )
             )
@@ -87,7 +87,7 @@ class FirebaseAuthenticationService : IAuthenticationService {
         Player(
             id = "GUEST",
             name = "Terence Trent D'Arby",
-            balance = 100f,
+            initialBalance = 100f,
             playerType = PlayerType.GUEST
         )
 

@@ -349,7 +349,8 @@ fun MenuScreen(
                 gameName = "Blackjack",
                 onPlayClick = {
                     AudioManager.playClick()
-                    onBlackjackClick()
+                    showNotImplementedDialog = true
+                    //onBlackjackClick()
                 }
             )
 
@@ -367,7 +368,8 @@ fun MenuScreen(
                 gameName = "Scratch cards",
                 onPlayClick = {
                     AudioManager.playClick()
-                    onScratchClick()
+                    showNotImplementedDialog = true
+                    //onScratchClick()
                 }
             )
 
