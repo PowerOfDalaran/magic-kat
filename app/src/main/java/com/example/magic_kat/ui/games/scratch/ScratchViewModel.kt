@@ -65,12 +65,26 @@ class ScratchViewModel : ViewModel() {
     }
 
     fun revealAll() {
-        game.getFields().forEach { it.isScratched = true }
+        game.revealAllFields()
+        _state.value = _state.value.copy(
+            fields = game.getFields()
+        )
         finishGame()
     }
 
     private fun finishGame() {
+        if (!room.isActive) return
         room.endGame()
+        val win = game.lastWin[player]
+
+        if (win != null) {
+            _state.value = _state.value.copy(
+                canBet = true,
+                canScratch = false,
+                reward = win,
+                message = if (win > 0f) "You won $win!" else "No win"
+            )
+        }
     }
 
     override fun onCleared() {

@@ -368,8 +368,8 @@ fun MenuScreen(
                 gameName = "Scratch cards",
                 onPlayClick = {
                     AudioManager.playClick()
-                    showNotImplementedDialog = true
-                    //onScratchClick()
+//                    showNotImplementedDialog = true
+                    onScratchClick()
                 }
             )
 

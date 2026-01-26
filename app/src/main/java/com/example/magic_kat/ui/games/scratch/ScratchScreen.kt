@@ -5,6 +5,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.magic_kat.AudioManager
 import com.example.magic_kat.logic.gametypes.scratchcard.Field
@@ -69,10 +71,20 @@ fun ScratchScreen(
                                 enabled = !field.isScratched,
                                 modifier = Modifier.size(80.dp)
                             ) {
-                                Text(
-                                    text = if (field.isScratched) field.symbol.name else "?",
-                                    style = MaterialTheme.typography.titleMedium
-                                )
+                                if (field.isScratched) {
+                                    Icon(
+                                        painter = painterResource(id = field.symbol.iconRes),
+                                        contentDescription = field.symbol.name,
+                                        modifier = Modifier.size(40.dp),
+                                        tint = Color.Unspecified
+                                    )
+                                } else {
+                                    Text(
+                                        text = "?",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = Color.White
+                                    )
+                                }
                             }
                         }
                     }

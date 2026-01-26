@@ -4,7 +4,9 @@ class ScratchCard private constructor(
     val rows: Int,
     val cols: Int,
     private val fields: List<Field>,
+
 ) {
+    private var internalFields: List<Field> = fields
 
     companion object {
         fun standard3x3(): ScratchCard {
@@ -30,16 +32,21 @@ class ScratchCard private constructor(
     }
 
     fun scratchField(index: Int) {
-        require(index in fields.indices) { "Invalid field index" }
-        fields[index].isScratched = true
-    }
+        require(index in internalFields.indices)
 
+        internalFields = internalFields.mapIndexed { i, field ->
+            if (i == index) field.copy(isScratched = true)
+            else field
+        }
+    }
     fun revealAllFields() {
-        fields.forEach { it.isScratched = true }
+        internalFields = internalFields.map {
+            it.copy(isScratched = true)
+        }
     }
 
     fun calculateReward(): Int {
-        val revealedSymbols = fields
+        val revealedSymbols = internalFields
             .filter { it.isScratched }
             .groupingBy { it.symbol }
             .eachCount()
@@ -51,5 +58,5 @@ class ScratchCard private constructor(
 
         return winningSymbol?.reward ?: 0
     }
-    fun getFields(): List<Field> = fields
+    fun getFields(): List<Field> = internalFields
 }
