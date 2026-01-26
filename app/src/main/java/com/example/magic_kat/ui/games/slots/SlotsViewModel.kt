@@ -47,15 +47,16 @@ class SlotsViewModel : ViewModel() {
         room.startGame()
         room.endGame()
 
-        val newReels = List(3) {
-            List(5) {
-                Symbol.entries.random()
-            }
-        }
+        val game = room.game as SlotMachineGame
+        val board = game.slotMachine.board
+        val win = game.lastWin[player]
 
-        _state.value = _state.value.copy(
-            reels = newReels,
-            message = "You won!"
-        )
+        if (win != null) {
+            _state.value = _state.value.copy(
+                reels = board.map { it.toList() },
+                message = if (win > 0f) "You won $win!" else "No win"
+            )
+        }
     }
+
 }

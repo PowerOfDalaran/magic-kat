@@ -11,8 +11,8 @@ class SlotMachineGame: IGame {
     override val maxPlayers: Int = 1
     override val supportedBets: List<Float> = listOf(0.1f, 0.2f, 0.5f, 1f, 2f, 5f, 10f)
     override val bets: MutableMap<Player, Bet> = mutableMapOf()
-
-    private lateinit var slotMachine: SlotMachine
+    var lastWin: MutableMap<Player, Float> = mutableMapOf()
+    lateinit var slotMachine: SlotMachine
 
     override fun startGame() {
         slotMachine = SlotMachine.standard5x3HorizontalLines()
@@ -26,6 +26,7 @@ class SlotMachineGame: IGame {
         val payout = (multiplier * bet.amount).toFloat()
 
         bets.clear()
+        lastWin = mapOf(player to payout) as MutableMap<Player, Float>
         return mapOf(player to payout)
     }
 
