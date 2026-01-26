@@ -6,5 +6,5 @@ data class SlotsState(
     val reels: List<List<Symbol>> = List(3) { List(5) { Symbol.CHERRY } },
     val currentBet: Float = 0.1f,
     val canSpin: Boolean = false,
-    val message: String = ""
+    val message: String? = null
 )

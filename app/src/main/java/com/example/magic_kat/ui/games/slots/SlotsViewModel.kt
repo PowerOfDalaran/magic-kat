@@ -35,30 +35,26 @@ class SlotsViewModel : ViewModel() {
             _state.value = _state.value.copy(
                 currentBet = amount,
                 canSpin = true,
-                message = "Bet set to $amount"
+                message = null
             )
         }
     }
 
     fun spin() {
-        if (_state.value.canSpin.not()) return
+        if (!_state.value.canSpin) return
 
         room.placeBet(player, Bet(_state.value.currentBet))
         room.startGame()
         room.endGame()
 
-        val game = room.game as SlotMachineGame
-
-        // Simulate reels
-        val newReels = List(3) { // 3 rows
-            List(5) { // 5 columns
-                Symbol.entries[Random.nextInt(Symbol.entries.size)]
+        val newReels = List(3) {
+            List(5) {
+                Symbol.entries.random()
             }
         }
 
         _state.value = _state.value.copy(
             reels = newReels,
-            canSpin = true,
             message = "You won!"
         )
     }
